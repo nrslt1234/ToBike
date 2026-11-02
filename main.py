@@ -24,10 +24,13 @@ def health_check():
 
 
 
-@app.get("/homepage", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/homepage", response_class=HTMLResponse)
 def home(request: Request):
-    # новый синтаксис Starlette: request первым аргументом
     return templates.TemplateResponse(request, "home_page.html")
+
+@app.get("/registration", response_class=HTMLResponse)
+def home(request: Request):
+    return templates.TemplateResponse(request, "registration.html")
 
 
 if __name__ == "__main__":

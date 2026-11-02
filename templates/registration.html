@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — ToBike</title>
+<meta name="description" content="Создайте аккаунт ToBike: запись в мастерскую, история ремонтов и сертификаты.">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="../static/registration.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">ToBike</a>
+  <p class="top__note">Уже есть аккаунт? <a href="/login">Войти</a></p>
+</header>
+
+<main class="auth">
+
+  <section class="auth__intro">
+    <p class="kicker">Регистрация</p>
+
+    <h1 class="auth__title">
+      Создайте<br>
+      <em>аккаунт</em>
+    </h1>
+
+    <p class="auth__lead">
+      Чтобы записываться без звонков, видеть историю ремонтов своего
+      велосипеда и хранить сертификаты в одном месте.
+    </p>
+
+    <ul class="auth__list">
+      <li><span>01</span>Запись в мастерскую за минуту</li>
+      <li><span>02</span>История работ по каждому байку</li>
+      <li><span>03</span>Сертификаты и бонусы</li>
+    </ul>
+
+    <p class="auth__fine">
+      Данные храним только для записи и связи. Третьим лицам не передаём.
+    </p>
+  </section>
+
+  <section class="auth__panel">
+    <form class="form" action="/register" method="post">
+
+      <div class="form__row">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Иван"
+                 autocomplete="given-name" required minlength="2">
+          <small class="hint hint--err">Укажите имя</small>
+        </div>
+
+        <div class="field">
+          <label for="surname">Фамилия</label>
+          <input id="surname" name="surname" type="text" placeholder="Петров"
+                 autocomplete="family-name" required minlength="2">
+          <small class="hint hint--err">Укажите фамилию</small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="ivan@example.com"
+               autocomplete="email" required>
+        <small class="hint">Нужен для входа и чеков</small>
+        <small class="hint hint--err">Проверьте адрес — он нужен для входа</small>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+7 996 300-88-84"
+               autocomplete="tel" required pattern="[+0-9()\-\s]{10,18}">
+        <small class="hint">Мастер позвонит, если что-то уточнить</small>
+        <small class="hint hint--err">Формат: +7 996 300-88-84</small>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" placeholder="••••••••"
+               autocomplete="new-password" required minlength="8">
+        <small class="hint">Минимум 8 символов</small>
+        <small class="hint hint--err">Слишком короткий пароль</small>
+      </div>
+
+      <div class="field">
+        <label for="password2">Повторите пароль</label>
+        <input id="password2" name="password2" type="password" placeholder="••••••••"
+               autocomplete="new-password" required minlength="8">
+        <small class="hint">Ещё раз, чтобы не ошибиться</small>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="agree" required>
+        <span class="check__box" aria-hidden="true"></span>
+        <span class="check__text">
+          Согласен с <a href="/privacy">политикой обработки персональных данных</a>
+        </span>
+      </label>
+
+      <button class="btn" type="submit">Создать аккаунт</button>
+
+      <p class="form__alt">
+        Уже зарегистрированы? <a href="/login">Войти</a>
+      </p>
+    </form>
+  </section>
+
+</main>
+
+</body>
+</html>
