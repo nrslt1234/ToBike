@@ -45,7 +45,12 @@
   </section>
 
   <section class="auth__panel">
-    <form class="form" action="/register" method="post">
+
+
+
+
+
+    <form class="form" id="regForm" onsubmit="RegPersonForFirstTime(event)">
 
       <div class="form__row">
         <div class="field">
@@ -108,9 +113,17 @@
         Уже зарегистрированы? <a href="/login">Войти</a>
       </p>
     </form>
+
+
+
+
+
+
   </section>
 
 </main>
+
+<script src="/static/registration_person_first_time.js"></script>
 
 </body>
 </html>

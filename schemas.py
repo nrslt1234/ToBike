@@ -1,16 +1,15 @@
 from typing import List
 
-from pydantic import BaseModel, Field
-
+from pydantic import BaseModel, Field, EmailStr
 
 
 class RegBase(BaseModel):
-    first_name: str = Field()
+    surname: str = Field()
+    name: str = Field()
     middle_name: str = Field()
-    last_name: str = Field()
-    email: str = Field()
-    password: str = Field()
-    phone_number: str = Field()
+    email: EmailStr
+    password: str = Field(min_length=5, max_length=40)
+    phone: str = Field(min_length=10, max_length=20)
 
-class Registrationclient(RegBase):
+class RegistrationCreate(RegBase):
    pass
