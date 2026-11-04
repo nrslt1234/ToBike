@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — ToBike</title>
+<meta name="description" content="Вход в личный кабинет ToBike: записи в мастерскую, история ремонтов и сертификаты.">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="../static/login.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">ToBike</a>
+  <p class="top__note">Впервые здесь? <a href="/registration">Зарегистрироваться</a></p>
+</header>
+
+<main class="auth">
+
+  <section class="auth__intro">
+    <p class="kicker">Личный кабинет</p>
+
+    <h1 class="auth__title">
+      Вход в<br>
+      <em>кабинет</em>
+    </h1>
+
+    <p class="auth__lead">
+      Здесь ваши записи в мастерскую, история ремонтов и сертификаты.
+      Войдите, чтобы ничего не искать в переписках.
+    </p>
+
+    <ul class="auth__list">
+      <li><span>01</span>Записи и статусы ремонтов</li>
+      <li><span>02</span>История работ по каждому байку</li>
+      <li><span>03</span>Сертификаты и бонусы</li>
+    </ul>
+
+    <p class="auth__fine">
+      Если не помните пароль — восстановите его на странице входа.
+      Данные никуда не передаём.
+    </p>
+  </section>
+
+  <section class="auth__panel">
+    <form class="form" id="loginForm" method="post" action="/login">
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="ivan@example.com"
+               autocomplete="email" required>
+        <small class="hint hint--err">Проверьте адрес</small>
+      </div>
+
+      <div class="field">
+        <div class="field__head">
+          <label for="password">Пароль</label>
+          <a class="forgot" href="/password-reset">Забыли?</a>
+        </div>
+        <input id="password" name="password" type="password" placeholder="••••••••"
+               autocomplete="current-password" required>
+        <small class="hint">Тот, который указали при регистрации</small>
+        <small class="hint hint--err">Введите пароль</small>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="remember">
+        <span class="check__box" aria-hidden="true"></span>
+        <span class="check__text">Запомнить меня на этом устройстве</span>
+      </label>
+
+      <button class="btn" type="submit">Войти</button>
+
+      <p class="form__alt">
+        Нет аккаунта? <a href="/registration">Зарегистрироваться</a>
+      </p>
+    </form>
+  </section>
+
+</main>
+
+</body>
+</html>
