@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — ToBike</title>
+<meta name="description" content="Личный кабинет ToBike: записи в мастерскую, история ремонтов и сертификаты.">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="../static/personalaccount.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/homepage">ToBike</a>
+
+  <div class="top__right">
+    <span class="top__name">{{ client.name }} {{ client.surname }}</span>
+    <form method="post" action="/logout" class="top__exit">
+      <button type="submit">Выйти</button>
+    </form>
+  </div>
+</header>
+
+<main class="cab">
+
+  <section class="cab__head">
+    <p class="kicker">Личный кабинет</p>
+    <h1 class="cab__title">
+      Здравствуйте,<br>
+      <em>{{ client.name }}</em>
+    </h1>
+    <p class="cab__lead">
+      Здесь всё, что связано с вашим велосипедом: записи, история работ
+      и сертификаты.
+    </p>
+  </section>
+
+  <section class="cab__grid">
+
+    <div class="cab__col">
+      <p class="sec-label">Профиль</p>
+
+      <dl class="rows">
+        <div><dt>Имя</dt><dd>{{ client.name }}</dd></div>
+        <div><dt>Фамилия</dt><dd>{{ client.surname }}</dd></div>
+        <div><dt>Отчество</dt><dd>{{ client.middle_name or '—' }}</dd></div>
+        <div><dt>Email</dt><dd>{{ client.email }}</dd></div>
+        <div><dt>Телефон</dt><dd>{{ client.phone }}</dd></div>
+        <div><dt>С нами с</dt><dd>{{ client.created_at.strftime('%d.%m.%Y') }}</dd></div>
+      </dl>
+
+      <a class="link-min" href="/homepage">Вернуться на сайт</a>
+    </div>
+
+    <div class="cab__col">
+
+      <div class="panel">
+        <p class="sec-label">Ближайшая запись</p>
+        <p class="panel__empty">Пока ничего не запланировано.</p>
+        <a class="link-min" href="/homepage">Записаться в мастерскую</a>
+      </div>
+
+      <div class="panel">
+        <p class="sec-label">История ремонтов</p>
+        <p class="panel__empty">Ремонтов ещё не было — как только привезёте байк, здесь появится список работ и цены.</p>
+      </div>
+
+      <div class="panel">
+        <p class="sec-label">Сертификаты</p>
+        <p class="panel__empty">Сертификатов нет. Их можно купить в мастерской или заказать в WhatsApp.</p>
+        <a class="link-min" href="https://wa.me/79963008884">Заказать сертификат</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

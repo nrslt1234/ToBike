@@ -2,7 +2,7 @@
 import uvicorn
 from fastapi import FastAPI, Query, UploadFile, File, HTTPException
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select, insert, or_, and_, update, delete, func
@@ -81,20 +81,33 @@ def login(request: Request, data: LoginCreate):
     request.session["client_id"] = client_id
 
     return {"status": True, "message": "Вы успешно вошли!"}
-def get_current_user(client_id):
-    with SessionLocal() as session:
-        stmt = select(Client).where(Client.id == client_id)
-        client = session.execute(stmt).scalars().first()
-        if not client:
-            return {"status": False, "message": "Пользователь не найден"}
 
-        return {
-            "status": True,
-            "name": client.name,
-            "surname": client.surname,
-            "email": client.email,
-            "is_admin": client.is_admin
-        }
+
+# Возвращает клиента из сессии или None, если вход не выполнен.
+def get_current_user(request: Request):
+    client_id = request.session.get("client_id")
+    if client_id is None:
+        return None
+
+    with SessionLocal() as session:
+        return session.get(Client, client_id)
+
+
+# Личный кабинет: пускает только авторизованных
+@app.get("/personalaccount", response_class=HTMLResponse)
+def personal_account(request: Request):
+    client = get_current_user(request)
+
+    if client is None:
+        return RedirectResponse("/login", status_code=303)
+
+    return templates.TemplateResponse(request, "personalaccount.html", {"client": client},)
+
+# Пост-запрос для выхода из личного кабинета, когда нажмешь на кнопку ВЫЙТИ
+@app.post("/logout")
+def logout(request: Request):
+    request.session.clear()
+    return RedirectResponse("/login", status_code=303)
 
 
 
