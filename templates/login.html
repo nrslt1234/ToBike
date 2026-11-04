@@ -14,8 +14,8 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="/">ToBike</a>
-  <p class="top__note">Впервые здесь? <a href="/registration">Зарегистрироваться</a></p>
+  <a class="brand" href="#" onclick="window.location.href='/homepage'">Назад</a>
+  <p class="top__note">Впервые здесь? <a href="#" onclick="window.location.href='/registration'">Зарегистрироваться</a></p>
 </header>
 
 <main class="auth">
@@ -46,7 +46,13 @@
   </section>
 
   <section class="auth__panel">
-    <form class="form" id="loginForm" method="post" action="/login">
+
+
+
+
+
+
+    <form class="form" id="loginForm" onsubmit="LoginTo(event)" method="post" >
 
       <div class="field">
         <label for="email">Email</label>
@@ -78,9 +84,15 @@
         Нет аккаунта? <a href="/registration">Зарегистрироваться</a>
       </p>
     </form>
+
+
+
+
+
+
   </section>
 
 </main>
-
+<script src="/static/login.js"></script>
 </body>
 </html>

@@ -39,6 +39,7 @@ class Client(Base):
 
     # Только хеш (bcrypt/argon2). Никогда не храним пароль в открытом виде.
     password_hash: Mapped[str] = mapped_column(String(255))
+
     is_admin: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())

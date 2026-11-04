@@ -11,8 +11,8 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from DataBase.models import Client
 from DataBase.session import SessionLocal
-from schemas import RegistrationCreate
-from security import hash_password
+from schemas import RegistrationCreate, LoginCreate
+from security import hash_password, verify_password
 
 app = FastAPI(title="Simple FastAPI App")
 
@@ -45,7 +45,7 @@ def home(request: Request):
 
 # Ручка пост-запроса по созданию нового пользователя; зарегистрированного
 @app.post("/registration/person")
-def homes(request: Request, data: RegistrationCreate):
+def registration_page(request: Request, data: RegistrationCreate):
     with SessionLocal() as session:
         stmt = select(Client).where(or_(Client.email == data.email, Client.phone == data.phone))
         user_exist = session.execute(stmt).scalars().one_or_none()
@@ -63,8 +63,38 @@ def homes(request: Request, data: RegistrationCreate):
 
 # Ручка по получению страницы login.html
 @app.get("/login", response_class=HTMLResponse)
-def home(request: Request):
+def login_page(request: Request):
     return templates.TemplateResponse(request, "login.html")
+
+
+@app.post("/login")
+def login(request: Request, data: LoginCreate):
+    with SessionLocal() as session:
+        user = session.execute(select(Client).where(Client.email == data.email)).scalars().first()
+
+        if user is None or not verify_password(data.password, user.password_hash):
+            raise HTTPException(401, "Неверный email или пароль")
+
+        client_id = user.id
+
+    request.session.clear()                 # защита от подмены сессии
+    request.session["client_id"] = client_id
+
+    return {"status": True, "message": "Вы успешно вошли!"}
+def get_current_user(client_id):
+    with SessionLocal() as session:
+        stmt = select(Client).where(Client.id == client_id)
+        client = session.execute(stmt).scalars().first()
+        if not client:
+            return {"status": False, "message": "Пользователь не найден"}
+
+        return {
+            "status": True,
+            "name": client.name,
+            "surname": client.surname,
+            "email": client.email,
+            "is_admin": client.is_admin
+        }
 
 
 
