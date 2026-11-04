@@ -61,6 +61,14 @@ def homes(request: Request, data: RegistrationCreate):
 
 
 
+# Ручка по получению страницы login.html
+@app.get("/login", response_class=HTMLResponse)
+def home(request: Request):
+    return templates.TemplateResponse(request, "login.html")
+
+
+
+
 
 
 
