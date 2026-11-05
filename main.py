@@ -142,6 +142,25 @@ def shop_page(request: Request):
     )
 
 
+# Ручка по получению страницы password_forgot.html
+@app.get("/password/forgot", response_class=HTMLResponse)
+def forgot_his_password(request: Request):
+    client = get_current_user(request)
+    return templates.TemplateResponse(request, "password_forgot.html", {"client": client})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
