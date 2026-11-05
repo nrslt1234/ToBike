@@ -113,8 +113,10 @@ def logout(request: Request):
 
 
 
-
-
+# Ручка по получению страницы shop_of_parts.html
+@app.get("/shop", response_class=HTMLResponse)
+def shop_page(request: Request):
+    return templates.TemplateResponse(request, "shop_of_parts.html")
 
 
 

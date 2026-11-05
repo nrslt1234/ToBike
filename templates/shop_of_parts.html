@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин запчастей — ToBike</title>
+<meta name="description" content="Запчасти для велосипедов в Краснодаре: цепи, кассеты, покрышки, тормоза. Наличие и цены, самовывоз из мастерской на Рашпилевской 82.">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="../static/shop_of_parts.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/homepage">Назад</a>
+
+  <nav class="nav" aria-label="Разделы">
+    <a href="/homepage">Мастерская</a>
+    <a href="/shop_of_parts" class="is-active" aria-current="page">Магазин</a>
+    <a href="/personalaccount">Кабинет</a>
+  </nav>
+
+  <div class="top__right">
+    <a class="top__login" href="/login">Войти</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="head">
+    <div class="wrap">
+      <p class="kicker">Магазин</p>
+      <h1 class="head__title">Запчасти<br><em>в наличии</em></h1>
+      <p class="head__lead">
+        Расходники и то, что ломается чаще всего. Всё, что на фото есть
+        в мастерской — остальное привозим под заказ за 3–7 дней.
+      </p>
+    </div>
+  </section>
+
+  <section class="catalog wrap">
+
+    <input type="radio" name="cat" id="cat-all" checked>
+    <input type="radio" name="cat" id="cat-drive">
+    <input type="radio" name="cat" id="cat-wheels">
+    <input type="radio" name="cat" id="cat-brakes">
+    <input type="radio" name="cat" id="cat-fit">
+
+    <div class="chips">
+      <label for="cat-all">Все</label>
+      <label for="cat-drive">Трансмиссия</label>
+      <label for="cat-wheels">Колёса</label>
+      <label for="cat-brakes">Тормоза</label>
+      <label for="cat-fit">Посадка</label>
+    </div>
+
+    <div class="grid">
+
+      <article class="card" data-cat="wheels">
+        <div class="card__media">
+          <span class="card__tag">В наличии</span>
+          <span class="card__brand">Schwalbe</span>
+        </div>
+        <p class="card__cat">Колёса</p>
+        <h2 class="card__title">Покрышка Marathon 28″</h2>
+        <p class="card__desc">Защита от прокола, для города и туринга.</p>
+        <div class="card__foot"><b>2 900 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="drive">
+        <div class="card__media">
+          <span class="card__tag">В наличии</span>
+          <span class="card__brand">Shimano</span>
+        </div>
+        <p class="card__cat">Трансмиссия</p>
+        <h2 class="card__title">Цепь HG601, 11 скоростей</h2>
+        <p class="card__desc">Быстрая, с замком. Подойдёт для города и грунта.</p>
+        <div class="card__foot"><b>2 400 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="drive">
+        <div class="card__media">
+          <span class="card__tag">Под заказ</span>
+          <span class="card__brand">Shimano</span>
+        </div>
+        <p class="card__cat">Трансмиссия</p>
+        <h2 class="card__title">Кассета SLX 10–51</h2>
+        <p class="card__desc">Широкий диапазон для гор и затяжных подъёмов.</p>
+        <div class="card__foot"><b>5 900 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="brakes">
+        <div class="card__media">
+          <span class="card__tag">В наличии</span>
+          <span class="card__brand">Shimano</span>
+        </div>
+        <p class="card__cat">Тормоза</p>
+        <h2 class="card__title">Колодки B01S</h2>
+        <p class="card__desc">Смоляные, тихие. Ходят около 800 км по городу.</p>
+        <div class="card__foot"><b>900 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="wheels">
+        <div class="card__media">
+          <span class="card__tag">В наличии</span>
+          <span class="card__brand">Continental</span>
+        </div>
+        <p class="card__cat">Колёса</p>
+        <h2 class="card__title">Камера 29″, Presta</h2>
+        <p class="card__desc">Все размеры под покрышку 2.0–2.4.</p>
+        <div class="card__foot"><b>600 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="fit">
+        <div class="card__media">
+          <span class="card__tag">Под заказ</span>
+          <span class="card__brand">Ergon</span>
+        </div>
+        <p class="card__cat">Посадка</p>
+        <h2 class="card__title">Седло SM Comp</h2>
+        <p class="card__desc">Подбираем по ширине седалищных бугров, не наугад.</p>
+        <div class="card__foot"><b>4 500 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="fit">
+        <div class="card__media">
+          <span class="card__tag">В наличии</span>
+          <span class="card__brand">Ergon</span>
+        </div>
+        <p class="card__cat">Посадка</p>
+        <h2 class="card__title">Грипсы GP1</h2>
+        <p class="card__desc">Ладони перестают неметь на длинных выездах.</p>
+        <div class="card__foot"><b>2 200 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="brakes">
+        <div class="card__media">
+          <span class="card__tag">В наличии</span>
+          <span class="card__brand">Shimano</span>
+        </div>
+        <p class="card__cat">Тормоза</p>
+        <h2 class="card__title">Ротор RT66, 180 мм</h2>
+        <p class="card__desc">Ставим и прокачиваем контур на месте.</p>
+        <div class="card__foot"><b>1 800 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+      <article class="card" data-cat="wheels">
+        <div class="card__media">
+          <span class="card__tag">Под заказ</span>
+          <span class="card__brand">Topeak</span>
+        </div>
+        <p class="card__cat">Колёса</p>
+        <h2 class="card__title">Набор для бескамерки</h2>
+        <p class="card__desc">Лента, герметик и ниппели — всё для перехода.</p>
+        <div class="card__foot"><b>1 400 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="note">
+    <div class="wrap note__in">
+      <p class="note__text">
+        Нужной позиции нет? Напишите — подберём аналог или привезём
+        под заказ. Установим на месте, если байк уже в мастерской.
+      </p>
+      <a class="btn" href="https://wa.me/79963008884">Написать в WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <span class="ft__brand">ToBike</span>
+    <span>Краснодар, Рашпилевская 82 · код 38</span>
+    <span>пн, вт, пт–вс 10:00–19:00</span>
+  </div>
+</footer>
+
+</body>
+</html>
