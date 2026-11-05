@@ -160,6 +160,10 @@ ul { list-style: none; }
 .act-link:hover { color: var(--ink); }
 .act-link:hover span { border-bottom-color: var(--line-2); }
 
+/* форма выхода в шапке: кнопка выглядит как обычная ссылка */
+.top__exit { display: inline-flex; margin: 0; }
+.top__exit .act-link { padding: 0; }
+
 /* ---------- 5. Первый экран ---------- */
 .hero { padding: clamp(64px, 12vh, 150px) 0 clamp(48px, 7vh, 90px); }
 

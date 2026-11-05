@@ -18,27 +18,46 @@
   <div class="top__in">
     <nav class="top__nav" aria-label="Разделы">
       <a href="#chapters">Мастерская</a>
-      <a href="#chapters" onclick="window.location.href='/shop'" >Магазин</a>
+      <a href="/shop">Магазин</a>
     </nav>
 
     <a class="brand" href="/">ToBike</a>
 
     <div class="top__act">
-      <a class="act-link" href="#" onclick="window.location.href='/login'" aria-label="Войти">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M4.8 20c0-3.6 3.2-6.4 7.2-6.4s7.2 2.8 7.2 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <span>Войти</span>
-      </a>
-      <a class="act-link" href="#" onclick="window.location.href='/registration'" aria-label="Зарегистрироваться">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="10.4" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M3.2 20c0-3.6 3.2-6.4 7.2-6.4 1.2 0 2.4.3 3.4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M18.4 13v6M15.4 16h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <span>Зарегистрироваться</span>
-      </a>
+      {% if client %}
+        <a class="act-link" href="/personalaccount" aria-label="Личный кабинет">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M4.8 20c0-3.6 3.2-6.4 7.2-6.4s7.2 2.8 7.2 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span>{{ client.name }}</span>
+        </a>
+        <form method="post" action="/logout" class="top__exit">
+          <button class="act-link" type="submit" aria-label="Выйти">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 4.5h3.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M10 8l-4 4 4 4M6 12h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Выйти</span>
+          </button>
+        </form>
+      {% else %}
+        <a class="act-link" href="/login" aria-label="Войти">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M4.8 20c0-3.6 3.2-6.4 7.2-6.4s7.2 2.8 7.2 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span>Войти</span>
+        </a>
+        <a class="act-link" href="/registration" aria-label="Зарегистрироваться">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.4" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M3.2 20c0-3.6 3.2-6.4 7.2-6.4 1.2 0 2.4.3 3.4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M18.4 13v6M15.4 16h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span>Зарегистрироваться</span>
+        </a>
+      {% endif %}
     </div>
   </div>
 </header>

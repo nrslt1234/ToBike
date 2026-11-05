@@ -28,10 +28,12 @@ def health_check():
 
 
 
+
 # Ручка по получению страницы home_page.html
 @app.get("/homepage", response_class=HTMLResponse)
 def home(request: Request):
-    return templates.TemplateResponse(request, "home_page.html")
+    client = get_current_user(request)
+    return templates.TemplateResponse(request, "home_page.html", {"client": client})
 
 
 
@@ -116,7 +118,10 @@ def logout(request: Request):
 # Ручка по получению страницы shop_of_parts.html
 @app.get("/shop", response_class=HTMLResponse)
 def shop_page(request: Request):
-    return templates.TemplateResponse(request, "shop_of_parts.html")
+    client = get_current_user(request)
+    return templates.TemplateResponse(
+        request, "shop_of_parts.html", {"client": client}
+    )
 
 
 
