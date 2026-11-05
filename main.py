@@ -1,5 +1,8 @@
 
+import os
+
 import uvicorn
+from dotenv import load_dotenv
 from fastapi import FastAPI, Query, UploadFile, File, HTTPException
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -14,12 +17,27 @@ from DataBase.session import SessionLocal
 from schemas import RegistrationCreate, LoginCreate
 from security import hash_password, verify_password
 
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError(
+        "SECRET_KEY не задан. Добавь в .env строку "
+        'SECRET_KEY=<python -c "import secrets; print(secrets.token_urlsafe(48))">'
+    )
+
 app = FastAPI(title="Simple FastAPI App")
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
-app.add_middleware(SessionMiddleware, secret_key="super-secret-key")
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SECRET_KEY,
+    max_age=60 * 60 * 24 * 7,   # сессия живёт неделю
+    same_site="lax",
+    # https_only=True,          # включить, когда сайт поедет на HTTPS
+)
 
 
 @app.get("/health")
