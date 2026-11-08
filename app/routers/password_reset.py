@@ -11,7 +11,8 @@ from sqlalchemy import insert, select, update, delete
 
 from DataBase.models import Passwordcode, Client
 from DataBase.session import SessionLocal
-from app.deps import get_current_user, send_verification_code
+from app.deps import get_current_user
+from app.emailing import send_verification_code
 from app.templating import templates
 from schemas import ForgotCreate, VerifyCode, NewPassword
 from security import hash_password

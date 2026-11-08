@@ -52,6 +52,6 @@ class VerifyCreate(VerifyCode):
 # Для создания нового пароля
 class NewPassword(BaseModel):
     email: str = Field()
-    new_password: str = Field()
+    new_password: str = Field(min_length=8, max_length=40)
 class NewCreate(NewPassword):
     pass
