@@ -11,7 +11,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Optional
 
-from sqlalchemy import CheckConstraint, Numeric, String, Text, func, text
+from sqlalchemy import CheckConstraint, Numeric, String, Text, func, text, DateTime
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -109,3 +109,17 @@ class Part(Base):
 
     def __repr__(self) -> str:
         return f"<Part {self.id} {self.title} {self.price}>"
+
+
+
+
+
+class Passwordcode(Base):
+    __tablename__ = "password_codes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(255), index=True)
+    code: Mapped[str] = mapped_column(String(6))
+    expires_at: Mapped[datetime] = mapped_column()
+    attempts: Mapped[int] = mapped_column(default=0)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())

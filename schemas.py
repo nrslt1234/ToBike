@@ -24,3 +24,34 @@ class LoginBase(BaseModel):
     password: str = Field(min_length=5, max_length=40)
 class LoginCreate(LoginBase):
    pass
+
+
+
+
+
+# Это схема для того, когда забыли пароль личного кабинета
+class Forgotpassword(BaseModel):
+    email: str = Field()
+class ForgotCreate(Forgotpassword):
+   pass
+
+
+
+
+
+
+# Для проверки код по email
+class VerifyCode(BaseModel):
+    email: str = Field()
+    code: str = Field(min_length=6, max_length=6)
+class VerifyCreate(VerifyCode):
+    pass
+
+
+
+# Для создания нового пароля
+class NewPassword(BaseModel):
+    email: str = Field()
+    new_password: str = Field()
+class NewCreate(NewPassword):
+    pass
