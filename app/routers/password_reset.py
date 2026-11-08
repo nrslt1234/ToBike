@@ -62,6 +62,13 @@ def forgot_password_code(request: Request, data: ForgotCreate):
 
 
 
+# /password/forgot — отправить пользователю код на почту.
+#
+# /password/forgot/code/verify — проверить введённый код и выдать временное разрешение.
+#
+# /password/forgot/code/new — проверить разрешение и установить новый пароль.
+
+
 # Эта ручка проверяет правильно ли пользователь его ввёл.
 # После успешной проверки сервер создаёт специальное разрешение, которое позволяет пользователю перейти к следующему этапу — изменению пароля.
 @router.post("/password/forgot/code/verify")
@@ -105,10 +112,29 @@ def verify_code(request: Request, data: VerifyCode):
     return {"status": True, "message": "Код совпадает"}
 
 
+
+
+
+# Это заключительная ручка восстановления пароля. Она меняет пароль пользователя, но только если пользователь перед этим успешно подтвердил код из электронной почты.
 @router.post("/password/forgot/code/new")
-def homes(request: Request, data: NewPassword):
+def set_new_password(request: Request, data: NewPassword):
+    pass_ = request.session.get("reset_ok")
+
+    if not pass_ or time.time() > pass_["until"]:
+        request.session.pop("reset_ok", None)
+        raise HTTPException(403, "Сначала подтвердите код")
+
     with SessionLocal() as session:
-        stmt = update(Client).where(Client.email == data.email).values(password=hash_password(data.new_password))
-        session.execute(stmt)
+        session.execute(
+            update(Client)
+            .where(Client.id == pass_["client_id"])
+            .values(password_hash=hash_password(data.new_password))
+        )
+        session.execute(
+            delete(Passwordcode).where(Passwordcode.id == pass_["code_id"])
+        )
         session.commit()
-        return {"message": "Пароль успешно изменен"}
+
+    request.session.pop("reset_ok", None)     # пропуск одноразовый
+
+    return {"status": True, "message": "Пароль изменён"}
