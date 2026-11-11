@@ -1,18 +1,12 @@
-# Что НЕ отправлять в контекст сборки Docker.
-# Работает так же, как .gitignore, но для команды docker build.
-
-# Виртуальное окружение — в образе всё равно ставим зависимости заново
 .venv
 venv
 env
 
-# Git и IDE
 .git
 .gitignore
 .idea
 .vscode
 
-# Байткод и кэши тестов
 __pycache__
 *.py[cod]
 *.pyo
@@ -20,18 +14,14 @@ __pycache__
 .mypy_cache
 .ruff_cache
 
-# Секреты — в контейнер они приходят через переменные окружения, а не файлом
 .env
 .env.*
 !.env.example
 
-# Тесты в образе не нужны
 tests
 
-# Сам Dockerfile и его файл исключений
 Dockerfile
 .dockerignore
 
-# Документация и логи
 *.md
 *.log
