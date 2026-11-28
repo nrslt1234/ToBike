@@ -25,7 +25,7 @@ ensure_bucket() проверяет, существует ли нужный ба�
 
 
 import os
-
+import io
 from dotenv import load_dotenv
 from minio import Minio
 from minio.error import S3Error
@@ -58,3 +58,13 @@ def ensure_bucket() -> None:
     except S3Error as error:
         if error.code != "BucketAlreadyOwnedByYou":
             raise
+
+
+
+
+
+
+def upload_photo(data: bytes, key: str, content_type: str) -> str:
+    """Кладёт файл в бакет и возвращает ключ объекта."""
+    get_client().put_object(BUCKET, key, io.BytesIO(data), length=len(data), content_type=content_type)
+    return key

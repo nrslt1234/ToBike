@@ -58,9 +58,9 @@ class NewCreate(NewPassword):
 
 # Данная схема была создана дл работы с MiniO
 class ProductCreate(BaseModel):
-    name: str
-    price: int
-    availability: bool = True
-    description: str
-    photo: str
+    title: str = Field(min_length=2, max_length=120)
+    price: int = Field(ge=0)
+    stock_qty: int = Field(default=0, ge=0)
+    description: str = ""
+    photo_key: str
     category_id: int
