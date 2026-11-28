@@ -1,29 +1,60 @@
+"""Клиент MinIO и работа с бакетом фотографий."""
+
+
+
+
+
+"""
+Клиент MinIO и работа с бакетом фотографий.
+
+load_dotenv() загружает настройки из файла .env.
+BUCKET хранит название бакета, в котором будут находиться фотографии.
+
+get_client() создаёт клиент MinIO, используя адрес сервера,
+логин, пароль и настройку HTTPS. Если логин или пароль
+не указаны, возникает ошибка RuntimeError.
+
+ensure_bucket() проверяет, существует ли нужный бакет.
+Если существует — ничего не делает. Если отсутствует —
+создаёт его. Ошибки MinIO обрабатываются через S3Error:
+если бакет уже принадлежит пользователю, ошибка игнорируется,
+остальные ошибки передаются дальше.
+
+Функцию ensure_bucket() необходимо вызывать при запуске приложения.
+"""
+
+
 import os
+
+from dotenv import load_dotenv
 from minio import Minio
+from minio.error import S3Error
+
+load_dotenv()
+
+BUCKET = os.getenv("MINIO_BUCKET", "photos")
 
 
-client = Minio(
-    "minio:9000",          # без http://
-    access_key=os.environ["MINIO_ROOT_USER"],
-    secret_key=os.environ["MINIO_ROOT_PASSWORD"],
-    secure=False,                       # HTTPS
-     )
+def get_client() -> Minio:
+    endpoint = os.getenv("MINIO_ENDPOINT", "localhost:9000")
+    user = os.getenv("MINIO_ROOT_USER")
+    password = os.getenv("MINIO_ROOT_PASSWORD")
+    secure = os.getenv("MINIO_SECURE", "false").lower() == "true"
+
+    if not user or not password:
+        raise RuntimeError("MINIO_ROOT_USER и MINIO_ROOT_PASSWORD не заданы в .env")
+
+    return Minio(endpoint, access_key=user, secret_key=password, secure=secure)
 
 
-bucket = "photos"
-if not client.bucket_exists(bucket):
-    client.make_bucket(bucket)
-
-
-
-
-
-# from datetime import timedelta
-# d
-# url = client.presigned_get_object(
-#     bucket,
-#     "products/b18147b35221457ca4ed031a28a47092.jpg",
-#     expires=timedelta(hours=2),
-# )
-
-
+def ensure_bucket() -> None:
+    """Создать бакет, если его нет. Вызывать при старте приложения."""
+    client = get_client()
+    if client.bucket_exists(BUCKET):
+        return
+    try:
+        client.make_bucket(BUCKET)
+        print(f"✅ Бакет {BUCKET} создан")
+    except S3Error as error:
+        if error.code != "BucketAlreadyOwnedByYou":
+            raise

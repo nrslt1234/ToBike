@@ -14,6 +14,11 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.routers import account, auth, pages, password_reset
 
+# Для @asynccontextmanager
+from contextlib import asynccontextmanager
+from app.conf_minio import ensure_bucket
+# Для @asynccontextmanager
+
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +30,39 @@ if not SECRET_KEY:
         'SECRET_KEY=<python -c "import secrets; print(secrets.token_urlsafe(48))">'
     )
 
-app = FastAPI(title="ToBike")
+
+
+
+"""
+Lifespan — управление жизненным циклом приложения FastAPI.
+
+При запуске приложения вызывается функция ensure_bucket(),
+которая проверяет наличие бакета для фотографий в MinIO
+и создаёт его, если он отсутствует.
+
+Блок try/except перехватывает ошибки подключения к MinIO,
+чтобы недоступность хранилища не препятствовала запуску
+основного приложения.
+
+yield обозначает переход от этапа запуска к этапу работы
+приложения. После yield приложение обрабатывает запросы,
+а при завершении работы выполняется код после yield,
+если он предусмотрен.
+
+Функция lifespan подключается к FastAPI через параметр
+lifespan=lifespan.
+"""
+@asynccontextmanager
+async def lifespan(app: FastAPI):        # ← функция ДО создания app
+    try:
+        ensure_bucket()
+    except Exception as error:
+        print(f"⚠️ MinIO недоступен: {error}")
+    yield
+# Конец работы с miniO
+
+
+app = FastAPI(title="ToBike", lifespan=lifespan)
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 

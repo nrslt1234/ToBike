@@ -22,11 +22,15 @@ services:
       - .env
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      MINIO_ENDPOINT: minio:9000
     ports:
       - "9005:8000"
     depends_on:
       db:
         condition: service_healthy
+      minio:
+        condition: service_started
+
     restart: unless-stopped
 
 
@@ -46,6 +50,7 @@ services:
     ports:
       - "9000:9000"
       - "9001:9001"
+    restart: unless-stopped
 
 
 volumes:
