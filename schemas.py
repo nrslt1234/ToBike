@@ -28,15 +28,11 @@ class LoginCreate(LoginBase):
 
 
 
-
 # Это схема для того, когда забыли пароль личного кабинета
 class Forgotpassword(BaseModel):
     email: str = Field()
 class ForgotCreate(Forgotpassword):
    pass
-
-
-
 
 
 
@@ -55,3 +51,16 @@ class NewPassword(BaseModel):
     new_password: str = Field(min_length=8, max_length=40)
 class NewCreate(NewPassword):
     pass
+
+
+
+
+
+# Данная схема была создана дл работы с MiniO
+class ProductCreate(BaseModel):
+    name: str
+    price: int
+    availability: bool = True
+    description: str
+    photo: str
+    category_id: int

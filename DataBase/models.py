@@ -9,10 +9,11 @@
 
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
+from typing import Optional, List
 
-from sqlalchemy import CheckConstraint, Numeric, String, Text, func, text, DateTime
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import CheckConstraint, Numeric, String, Text, func, text, DateTime, ForeignKey
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
 
 
 class Base(DeclarativeBase):
@@ -75,43 +76,41 @@ class ListService(Base):
         return f"<ListService {self.id} {self.title} {self.price}>"
 
 
+
+class Category(Base):
+    __tablename__ = "categories"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column()
+
+
+    parts: Mapped[List["Part"]] = relationship(back_populates="category")
+
 class Part(Base):
     """Запчасть на складе."""
 
     __tablename__ = "parts"
-    __table_args__ = (
-        CheckConstraint("price >= 0", name="ck_parts_price_non_negative"),
-        CheckConstraint("stock_qty >= 0", name="ck_parts_stock_non_negative"),
-    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
     sku: Mapped[Optional[str]] = mapped_column(String(60), unique=True, index=True)
+    # SKU (Stock Keeping Unit) — артикул товара, по которому магазин идентифицирует конкретную запчасть.
+
 
     title: Mapped[str] = mapped_column(String(120))
     brand: Mapped[Optional[str]] = mapped_column(String(60), index=True)
-    category: Mapped[Optional[str]] = mapped_column(String(60), index=True)
     description: Mapped[Optional[str]] = mapped_column(Text)
 
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0)
     stock_qty: Mapped[int] = mapped_column(default=0)
 
     is_active: Mapped[bool] = mapped_column(default=True, server_default=text("true"))
-
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(
-        server_default=func.now(), onupdate=func.now()
-    )
+    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
 
-    @property
-    def in_stock(self) -> bool:
-        return self.stock_qty > 0
+    photo_key: Mapped[Optional[str]] = mapped_column()
 
-    def __repr__(self) -> str:
-        return f"<Part {self.id} {self.title} {self.price}>"
-
-
-
+    category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"))
+    category: Mapped["Category"] = relationship(back_populates="parts")
 
 
 class Passwordcode(Base):
