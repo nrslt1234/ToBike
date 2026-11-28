@@ -62,5 +62,5 @@ class ProductCreate(BaseModel):
     price: int = Field(ge=0)
     stock_qty: int = Field(default=0, ge=0)
     description: str = ""
-    photo_key: str
+    photo_key: str | None = None
     category_id: int

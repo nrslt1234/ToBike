@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app.routers import account, auth, pages, password_reset
+from app.routers import account, admin_parts, auth, pages, password_reset
 
 # Для @asynccontextmanager
 from contextlib import asynccontextmanager
@@ -78,3 +78,4 @@ app.include_router(pages.router)
 app.include_router(auth.router)
 app.include_router(account.router)
 app.include_router(password_reset.router)
+app.include_router(admin_parts.router)
