@@ -93,6 +93,7 @@ def get_public_client() -> Minio:
 
     # Проверяем, использовать HTTP или HTTPS.
     secure = os.getenv("MINIO_SECURE", "false").lower() == "true"
+    region = os.getenv("MINIO_REGION", "us-east-1")
 
     # Проверяем, что логин и пароль заданы.
     if not user or not password:
@@ -103,7 +104,8 @@ def get_public_client() -> Minio:
         endpoint,
         access_key=user,
         secret_key=password,
-        secure=secure
+        secure=secure,
+        region=region
     )
 
 

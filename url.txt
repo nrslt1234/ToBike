@@ -1,0 +1,1 @@
+http://localhost:9000/photos/products/67410425a49f42dc8878743780efd2a6.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=tobike_admin%2F20261206%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261206T200815Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=fec1ba762473d0b09c60ced1b2a32e2dc2d947dcfde2f5c670aeb5a0030d851b
