@@ -29,6 +29,7 @@ import io
 from dotenv import load_dotenv
 from minio import Minio
 from minio.error import S3Error
+from datetime import timedelta
 
 load_dotenv()
 
@@ -68,3 +69,59 @@ def upload_photo(data: bytes, key: str, content_type: str) -> str:
     """Кладёт файл в бакет и возвращает ключ объекта."""
     get_client().put_object(BUCKET, key, io.BytesIO(data), length=len(data), content_type=content_type)
     return key
+
+
+
+
+
+
+
+
+def get_public_client() -> Minio:
+    """
+    Создаёт MinIO-клиент с публичным адресом.
+    Нужен для создания ссылок, которые сможет открыть браузер.
+    """
+
+    # Сначала пробуем получить публичный адрес MinIO.
+    # Если его нет — используем обычный адрес из MINIO_ENDPOINT.
+    endpoint = (os.getenv("MINIO_PUBLIC_ENDPOINT") or os.getenv("MINIO_ENDPOINT", "localhost:9000"))
+
+    # Получаем логин и пароль MinIO из переменных окружения.
+    user = os.getenv("MINIO_ROOT_USER")
+    password = os.getenv("MINIO_ROOT_PASSWORD")
+
+    # Проверяем, использовать HTTP или HTTPS.
+    secure = os.getenv("MINIO_SECURE", "false").lower() == "true"
+
+    # Проверяем, что логин и пароль заданы.
+    if not user or not password:
+        raise RuntimeError("MINIO_ROOT_USER и MINIO_ROOT_PASSWORD не заданы в .env")
+
+    # Создаём и возвращаем публичный MinIO-клиент.
+    return Minio(
+        endpoint,
+        access_key=user,
+        secret_key=password,
+        secure=secure
+    )
+
+
+def photo_url(key: str, expires_minutes: int = 60) -> str:
+    """
+    Создаёт временную ссылку для просмотра фотографии в MinIO.
+    Принимает ключ фотографии и срок действия ссылки в минутах.
+    Возвращает готовую URL-ссылку.
+    """
+
+    # Если ключ фотографии пустой, возвращаем пустую строку.
+    if not key:
+        return ""
+
+    # Создаём подписанную ссылку на фотографию.
+    # Ссылка будет действовать указанное количество минут.
+    return get_public_client().presigned_get_object(
+        BUCKET,
+        key,
+        expires=timedelta(minutes=expires_minutes)
+    )
