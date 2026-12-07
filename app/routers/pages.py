@@ -10,7 +10,7 @@ from app.templating import templates
 
 from sqlalchemy import select
 
-from DataBase.models import Part
+from DataBase.models import Part, Category
 from DataBase.session import SessionLocal
 from app.conf_minio import photo_url
 
@@ -41,36 +41,31 @@ def home_page(request: Request):
 # 3. Добавляем к каждому товару ссылку на фотографию из MinIO.
 @router.get("/shop", response_class=HTMLResponse)
 def shop_page(request: Request):
-    """Отображает магазин с товарами из базы данных."""
-
-    # Получаем данные текущего пользователя.
     client = get_current_user(request)
 
-    # Открываем сессию для работы с PostgreSQL.
     with SessionLocal() as session:
+        categories = session.execute(select(Category).order_by(Category.id)).scalars().all()
 
-        # Получаем только активные товары.
-        # Сортируем их по ID от новых к старым.
-        parts = session.execute(
-            select(Part)
-            .where(Part.is_active.is_(True))
-            .order_by(Part.id.desc())
-        ).scalars().all()
+        parts = session.execute(select(Part).where(Part.is_active.is_(True)).order_by(Part.id.desc())).scalars().all()
 
-    # Преобразуем ORM-объекты товаров в обычные словари.
-    # Создаём временную ссылку на фотографию, если она есть.
+    category_names = {c.id: c.name for c in categories}
+
     items = [
         {
             "id": part.id,
             "title": part.title,
             "price": part.price,
-            "description": part.description,
-            "stock_qty": part.stock_qty,
+            "description": part.description or "",
+            "in_stock": part.stock_qty > 0,
             "category_id": part.category_id,
+            "category_name": category_names.get(part.category_id, "Без категории"),
             "photo_url": photo_url(part.photo_key) if part.photo_key else None,
         }
         for part in parts
     ]
 
-    # Передаём пользователя и список товаров в HTML-шаблон.
-    return templates.TemplateResponse(request, "shop_of_parts.html", {"client": client, "parts": items})
+    return templates.TemplateResponse(
+        request,
+        "shop_of_parts.html",
+        {"client": client, "parts": items, "categories": categories},
+    )

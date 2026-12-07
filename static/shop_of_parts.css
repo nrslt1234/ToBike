@@ -185,6 +185,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   pointer-events: none;
 }
 
+
+
+.chips label.is-active {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.grid__empty {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -207,23 +228,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .chips label:hover { color: var(--ink); border-color: var(--ink); }
 
-/* активная категория */
-#cat-all:checked ~ .chips label[for="cat-all"],
-#cat-drive:checked ~ .chips label[for="cat-drive"],
-#cat-wheels:checked ~ .chips label[for="cat-wheels"],
-#cat-brakes:checked ~ .chips label[for="cat-brakes"],
-#cat-fit:checked ~ .chips label[for="cat-fit"] {
+
+
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
 
-/* фильтрация карточек */
-#cat-drive:checked ~ .grid .card:not([data-cat="drive"]),
-#cat-wheels:checked ~ .grid .card:not([data-cat="wheels"]),
-#cat-brakes:checked ~ .grid .card:not([data-cat="brakes"]),
-#cat-fit:checked ~ .grid .card:not([data-cat="fit"]) {
-  display: none;
+
 }
 
 /* фокус с клавиатуры */

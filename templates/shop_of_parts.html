@@ -47,125 +47,50 @@
     </div>
   </section>
 
-  <section class="catalog wrap">
+ <section class="catalog wrap">
 
-    <input type="radio" name="cat" id="cat-all" checked>
-    <input type="radio" name="cat" id="cat-drive">
-    <input type="radio" name="cat" id="cat-wheels">
-    <input type="radio" name="cat" id="cat-brakes">
-    <input type="radio" name="cat" id="cat-fit">
+  <input type="radio" name="cat" id="cat-all" value="all" checked>
+  {% for c in categories %}
+    <input type="radio" name="cat" id="cat-{{ c.id }}" value="{{ c.id }}">
+  {% endfor %}
 
-    <div class="chips">
-      <label for="cat-all">Все</label>
-      <label for="cat-drive">Трансмиссия</label>
-      <label for="cat-wheels">Колёса</label>
-      <label for="cat-brakes">Тормоза</label>
-      <label for="cat-fit">Посадка</label>
-    </div>
+  <div class="chips">
+    <label for="cat-all" class="is-active">Все</label>
+    {% for c in categories %}
+      <label for="cat-{{ c.id }}">{{ c.name }}</label>
+    {% endfor %}
+  </div>
 
-    <div class="grid">
-
-      <article class="card" data-cat="wheels">
+  <div class="grid">
+    {% for part in parts %}
+      <article class="card" data-cat="{{ part.category_id }}">
         <div class="card__media">
-          <span class="card__tag">В наличии</span>
-          <span class="card__brand">Schwalbe</span>
+          {% if part.photo_url %}
+            <img src="{{ part.photo_url }}" alt="{{ part.title }}" loading="lazy">
+          {% endif %}
+          <span class="card__tag">
+            {{ "В наличии" if part.in_stock else "Под заказ" }}
+          </span>
         </div>
-        <p class="card__cat">Колёса</p>
-        <h2 class="card__title">Покрышка Marathon 28″</h2>
-        <p class="card__desc">Защита от прокола, для города и туринга.</p>
-        <div class="card__foot"><b>2 900 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
 
-      <article class="card" data-cat="drive">
-        <div class="card__media">
-          <span class="card__tag">В наличии</span>
-          <span class="card__brand">Shimano</span>
+        <p class="card__cat">{{ part.category_name }}</p>
+        <h2 class="card__title">{{ part.title }}</h2>
+
+        {% if part.description %}
+          <p class="card__desc">{{ part.description }}</p>
+        {% endif %}
+
+        <div class="card__foot">
+          <b>{{ part.price | money }}</b>
+          <a href="https://wa.me/79963008884">Уточнить</a>
         </div>
-        <p class="card__cat">Трансмиссия</p>
-        <h2 class="card__title">Цепь HG601, 11 скоростей</h2>
-        <p class="card__desc">Быстрая, с замком. Подойдёт для города и грунта.</p>
-        <div class="card__foot"><b>2 400 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
       </article>
+    {% else %}
+      <p class="grid__empty">Пока ничего нет — загляните позже.</p>
+    {% endfor %}
+  </div>
 
-      <article class="card" data-cat="drive">
-        <div class="card__media">
-          <span class="card__tag">Под заказ</span>
-          <span class="card__brand">Shimano</span>
-        </div>
-        <p class="card__cat">Трансмиссия</p>
-        <h2 class="card__title">Кассета SLX 10–51</h2>
-        <p class="card__desc">Широкий диапазон для гор и затяжных подъёмов.</p>
-        <div class="card__foot"><b>5 900 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-      <article class="card" data-cat="brakes">
-        <div class="card__media">
-          <span class="card__tag">В наличии</span>
-          <span class="card__brand">Shimano</span>
-        </div>
-        <p class="card__cat">Тормоза</p>
-        <h2 class="card__title">Колодки B01S</h2>
-        <p class="card__desc">Смоляные, тихие. Ходят около 800 км по городу.</p>
-        <div class="card__foot"><b>900 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-      <article class="card" data-cat="wheels">
-        <div class="card__media">
-          <span class="card__tag">В наличии</span>
-          <span class="card__brand">Continental</span>
-        </div>
-        <p class="card__cat">Колёса</p>
-        <h2 class="card__title">Камера 29″, Presta</h2>
-        <p class="card__desc">Все размеры под покрышку 2.0–2.4.</p>
-        <div class="card__foot"><b>600 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-      <article class="card" data-cat="fit">
-        <div class="card__media">
-          <span class="card__tag">Под заказ</span>
-          <span class="card__brand">Ergon</span>
-        </div>
-        <p class="card__cat">Посадка</p>
-        <h2 class="card__title">Седло SM Comp</h2>
-        <p class="card__desc">Подбираем по ширине седалищных бугров, не наугад.</p>
-        <div class="card__foot"><b>4 500 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-      <article class="card" data-cat="fit">
-        <div class="card__media">
-          <span class="card__tag">В наличии</span>
-          <span class="card__brand">Ergon</span>
-        </div>
-        <p class="card__cat">Посадка</p>
-        <h2 class="card__title">Грипсы GP1</h2>
-        <p class="card__desc">Ладони перестают неметь на длинных выездах.</p>
-        <div class="card__foot"><b>2 200 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-      <article class="card" data-cat="brakes">
-        <div class="card__media">
-          <span class="card__tag">В наличии</span>
-          <span class="card__brand">Shimano</span>
-        </div>
-        <p class="card__cat">Тормоза</p>
-        <h2 class="card__title">Ротор RT66, 180 мм</h2>
-        <p class="card__desc">Ставим и прокачиваем контур на месте.</p>
-        <div class="card__foot"><b>1 800 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-      <article class="card" data-cat="wheels">
-        <div class="card__media">
-          <span class="card__tag">Под заказ</span>
-          <span class="card__brand">Topeak</span>
-        </div>
-        <p class="card__cat">Колёса</p>
-        <h2 class="card__title">Набор для бескамерки</h2>
-        <p class="card__desc">Лента, герметик и ниппели — всё для перехода.</p>
-        <div class="card__foot"><b>1 400 ₽</b><a href="https://wa.me/79963008884">Уточнить</a></div>
-      </article>
-
-    </div>
-  </section>
+</section>
 
   <section class="note">
     <div class="wrap note__in">
@@ -186,6 +111,6 @@
     <span>пн, вт, пт–вс 10:00–19:00</span>
   </div>
 </footer>
-
+<script src="/static/shop_of_parts.js"></script>
 </body>
 </html>
