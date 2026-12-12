@@ -16,7 +16,6 @@ load_dotenv()
 def send_verification_code(receiver_email: str, code: str) -> bool:
     """Отправляет код подтверждения. Возвращает True, если письмо ушло."""
     host = os.getenv("SMTP_HOST", "smtp.mail.ru")
-    port = int(os.getenv("SMTP_PORT", "587"))
     sender = os.getenv("SMTP_USER")
     password = os.getenv("SMTP_PASSWORD") or os.getenv("EMAILPASSWORD")
 
@@ -36,6 +35,8 @@ def send_verification_code(receiver_email: str, code: str) -> bool:
     )
 
     try:
+        port = int(os.getenv("SMTP_PORT", "587"))
+
         with smtplib.SMTP(host, port, timeout=10) as server:
             server.starttls()
             server.login(sender, password)
