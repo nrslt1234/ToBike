@@ -37,15 +37,23 @@ BUCKET = os.getenv("MINIO_BUCKET", "photos")
 
 
 def get_client() -> Minio:
+    """Клиент для внутренней работы с MinIO."""
+
     endpoint = os.getenv("MINIO_ENDPOINT", "localhost:9000")
     user = os.getenv("MINIO_ROOT_USER")
     password = os.getenv("MINIO_ROOT_PASSWORD")
+
     secure = os.getenv("MINIO_SECURE", "false").lower() == "true"
 
     if not user or not password:
-        raise RuntimeError("MINIO_ROOT_USER и MINIO_ROOT_PASSWORD не заданы в .env")
+        raise RuntimeError("Не заданы учётные данные MinIO")
 
-    return Minio(endpoint, access_key=user, secret_key=password, secure=secure)
+    return Minio(
+        endpoint,
+        access_key=user,
+        secret_key=password,
+        secure=secure
+    )
 
 
 def ensure_bucket() -> None:
@@ -78,28 +86,27 @@ def upload_photo(data: bytes, key: str, content_type: str) -> str:
 
 
 def get_public_client() -> Minio:
-    """
-    Создаёт MinIO-клиент с публичным адресом.
-    Нужен для создания ссылок, которые сможет открыть браузер.
-    """
+    """Клиент для формирования публичных подписанных ссылок."""
 
-    # Сначала пробуем получить публичный адрес MinIO.
-    # Если его нет — используем обычный адрес из MINIO_ENDPOINT.
-    endpoint = (os.getenv("MINIO_PUBLIC_ENDPOINT") or os.getenv("MINIO_ENDPOINT", "localhost:9000"))
+    endpoint = (
+        os.getenv("MINIO_PUBLIC_ENDPOINT")
+        or os.getenv("MINIO_ENDPOINT", "localhost:9000")
+    )
 
-    # Получаем логин и пароль MinIO из переменных окружения.
     user = os.getenv("MINIO_ROOT_USER")
     password = os.getenv("MINIO_ROOT_PASSWORD")
 
-    # Проверяем, использовать HTTP или HTTPS.
-    secure = os.getenv("MINIO_SECURE", "false").lower() == "true"
+    # Отдельная настройка HTTPS для публичного адреса.
+    secure = os.getenv(
+        "MINIO_PUBLIC_SECURE",
+        os.getenv("MINIO_SECURE", "false")
+    ).lower() == "true"
+
     region = os.getenv("MINIO_REGION", "us-east-1")
 
-    # Проверяем, что логин и пароль заданы.
     if not user or not password:
-        raise RuntimeError("MINIO_ROOT_USER и MINIO_ROOT_PASSWORD не заданы в .env")
+        raise RuntimeError("Не заданы учётные данные MinIO")
 
-    # Создаём и возвращаем публичный MinIO-клиент.
     return Minio(
         endpoint,
         access_key=user,
