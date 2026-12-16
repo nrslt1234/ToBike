@@ -71,7 +71,7 @@ app.add_middleware(
     secret_key=SECRET_KEY,
     max_age=60 * 60 * 24 * 7,   # сессия живёт неделю
     same_site="lax",
-    # https_only=True,          # включить, когда сайт поедет на HTTPS
+    https_only=os.getenv("SESSION_HTTPS_ONLY", "false").lower() == "true",
 )
 
 app.include_router(pages.router)
