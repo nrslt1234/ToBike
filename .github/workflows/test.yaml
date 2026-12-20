@@ -88,3 +88,114 @@ jobs:
           path: test-results/
           retention-days: 7
           if-no-files-found: warn
+
+
+
+
+
+  deploy:
+    name: Deploy production
+    needs: tests
+
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+
+    concurrency:
+      group: tobike-production
+      cancel-in-progress: false
+
+    steps:
+      # Получаем именно тот коммит, который прошёл CI
+      - name: Checkout tested commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      # Подготавливаем SSH-ключи
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # Передаём проверенный код и запускаем deploy.sh
+      - name: Upload and deploy
+        shell: bash
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          # Не развёртываем устаревшие коммиты
+          latest_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+
+          if [[ "$latest_sha" != "$GITHUB_SHA" ]]; then
+              echo "Outdated commit. Deployment cancelled."
+              exit 1
+          fi
+
+          # Дополнительная защита файла .env
+          if git ls-files --error-unmatch .env > /dev/null 2>&1; then
+              echo ".env must not be tracked"
+              exit 1
+          fi
+
+          release_id="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          destination="$SERVER_USER@$SERVER_HOST"
+
+          options=(
+              -i ~/.ssh/id_ed25519
+              -o IdentitiesOnly=yes
+              -o BatchMode=yes
+              -o StrictHostKeyChecking=yes
+          )
+
+          # Создаём архив проверенной версии проекта
+          git archive --format=tar.gz \
+              --output=release.tar.gz "$GITHUB_SHA"
+
+          # Передаём архив на VPS
+          scp "${options[@]}" -P "$SERVER_PORT" release.tar.gz \
+              "$destination:/home/deploy/tobike-cd/incoming/$release_id.tar.gz"
+
+          # Выполняем команды на удалённом сервере
+          ssh "${options[@]}" -p "$SERVER_PORT" "$destination" \
+              "bash -s -- '$GITHUB_SHA' '$release_id'" <<'REMOTE'
+
+          set -euo pipefail
+          umask 077
+
+          revision="$1"
+          release_id="$2"
+
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$release_id" =~ ^[0-9a-f]{40}-[0-9]+-[0-9]+$ ]]
+          [[ "$release_id" == "$revision"-* ]]
+
+          base="/home/deploy/tobike-cd"
+          release="$base/releases/$release_id"
+          archive="$base/incoming/$release_id.tar.gz"
+
+          mkdir "$release"
+          tar -xzf "$archive" -C "$release"
+          rm -- "$archive"
+
+          cd "$release"
+
+          bash scripts/deploy.sh "$revision"
+
+          REMOTE
