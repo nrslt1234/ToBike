@@ -1,0 +1,188 @@
+/* ==========================================================================
+   ToBike — магазин
+   Каталог в языке референса: сетка, тонкие линии, подписи, поиск.
+   ========================================================================== */
+
+/* ---------- Заголовок страницы ---------- */
+.page-head { padding: 0 var(--gutter) 48px; }
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.breadcrumb a { border-bottom: 1px solid var(--line-2); }
+.breadcrumb a:hover { color: var(--ink); border-color: var(--ink); }
+
+.page-head .eyebrow { margin-bottom: 14px; }
+
+.page-title {
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -0.035em;
+}
+
+.page-lead {
+  max-width: 60ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (min-width: 992px) {
+  .page-head { padding-bottom: 64px; }
+  .page-lead { font-size: 18px; }
+}
+
+/* ---------- Каталог ---------- */
+.catalog { padding: 0 var(--gutter); }
+
+.catalog > input[name="cat"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.catalog__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 18px;
+  margin-bottom: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+}
+.chips label {
+  position: relative;
+  margin-right: 24px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips label:hover { color: var(--ink); }
+.chips label.is-active { color: var(--ink); border-color: var(--ink); }
+.chips label.is-focus { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.catalog__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 260px;
+  min-width: 220px;
+  border-bottom: 1px solid var(--ink);
+}
+.catalog__search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 36px 6px 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+}
+.catalog__search input:focus { outline: none; }
+.catalog__search input::placeholder { color: var(--faint); }
+.catalog__search button {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+}
+.catalog__search .icon { width: 18px; height: 18px; }
+
+.catalog__empty {
+  padding: 40px 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .catalog__bar { margin-bottom: 44px; }
+  .chips label { font-size: 16px; }
+}
+
+/* ---------- Финальный призыв магазина ---------- */
+.shop-cta { margin-top: var(--section-gap); }
+
+.shop-cta__media {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  min-height: 320px;
+  overflow: hidden;
+}
+.shop-cta__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shop-cta__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, .48));
+}
+
+.shop-cta__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px var(--gutter);
+  color: #fff;
+  text-align: center;
+}
+.shop-cta__content .eyebrow {
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, .82);
+}
+.shop-cta__title {
+  max-width: 22ch;
+  font-size: clamp(24px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.shop-cta__text {
+  max-width: 52ch;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, .86);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.shop-cta__content .btn { margin-top: 24px; }
+
+@media (max-width: 599px) {
+  .shop-cta__media { aspect-ratio: 4 / 5; }
+}
+@media (min-width: 992px) {
+  .shop-cta__media { aspect-ratio: 2.39 / 1; }
+}

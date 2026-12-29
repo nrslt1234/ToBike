@@ -1,0 +1,336 @@
+/* ==========================================================================
+   ToBike — главная
+   Полноэкранный слайдер, услуги, карточки товаров, редакционные блоки.
+   ========================================================================== */
+
+/* ---------- Слайдер ---------- */
+.hero { margin-bottom: var(--section-gap); }
+
+.hero__slider {
+  position: relative;
+  overflow: hidden;
+  background: var(--soft-2);
+  touch-action: pan-y;
+}
+
+.hero__track {
+  display: flex;
+  transition: transform .8s cubic-bezier(.77, 0, .18, 1);
+  will-change: transform;
+}
+
+.hero__slide {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, .45));
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px var(--gutter);
+  color: #fff;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, .82);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.hero__title {
+  max-width: 18ch;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero__text {
+  width: 100%;
+  max-width: 48ch;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, .88);
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.5;
+}
+
+.hero__content .btn { margin-top: 28px; }
+
+.hero__arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  width: 20%;
+  color: #fff;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.hero__arrow--prev { left: 0; justify-content: flex-start; padding-left: 18px; }
+.hero__arrow--next { right: 0; justify-content: flex-end; padding-right: 18px; }
+.hero__arrow .icon { width: 28px; height: 28px; }
+
+.hero__slider:hover .hero__arrow,
+.hero__arrow:focus-visible { opacity: 1; }
+
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.hero__dot {
+  width: 34px;
+  height: 2px;
+  padding: 0;
+  background: rgba(255, 255, 255, .4);
+  transition: background-color .3s ease;
+}
+.hero__dot.is-active { background: #fff; }
+
+.hero__slider:not(.is-ready) .hero__slide:not(:first-child) { display: none; }
+.hero__slider:not(.is-ready) .hero__arrow,
+.hero__slider:not(.is-ready) .hero__dots { display: none; }
+
+@media (min-width: 768px) {
+  .hero__slide { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1440px) {
+  .hero__slide { aspect-ratio: 2.39 / 1; }
+}
+@media (max-width: 599px) {
+  .hero__title { max-width: 15ch; }
+  .hero__arrow { display: none; }
+}
+@media (hover: none) {
+  .hero__arrow { opacity: .55; }
+}
+
+/* ---------- Общий ритм секций ---------- */
+.section {
+  padding: 0 var(--gutter) var(--section-gap);
+}
+
+/* ---------- Услуги ---------- */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.service-card { display: block; }
+
+.service-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--soft);
+}
+.service-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s var(--ease);
+}
+.service-card:hover .service-card__media img { transform: scale(1.04); }
+
+.service-card__title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .34));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, .35);
+}
+
+.service-card__text {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 992px) {
+  .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .service-card__title { padding: 20px; font-size: 28px; }
+  .service-card__text { margin-top: 14px; font-size: 15px; }
+}
+
+/* ---------- Подгружаемые запчасти ---------- */
+.featured__fallback {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.featured__fallback a { border-bottom: 1px solid var(--line-2); }
+.featured__fallback a:hover { border-color: var(--ink); }
+
+.product-card--skeleton .product-card__media { background: var(--soft); }
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--soft);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.4s infinite;
+}
+.skeleton--line { height: 14px; margin-top: 12px; background: var(--soft); }
+.skeleton--short { width: 40%; }
+.skeleton--tiny { width: 65%; }
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* ---------- О мастерской ---------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.about__media { margin: 0; overflow: hidden; }
+.about__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.about__title {
+  font-size: clamp(27px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.about__body p {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.about__body .btn { margin-top: 28px; }
+
+@media (min-width: 992px) {
+  .about__grid { grid-template-columns: 1.05fr .95fr; gap: 80px; }
+}
+
+/* ---------- Как работаем ---------- */
+.steps__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.step {
+  padding-top: 16px;
+  border-top: 4px solid var(--ink);
+}
+.step__n { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.step__title {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.step__text { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+@media (min-width: 768px) {
+  .steps__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+}
+
+/* ---------- Контакты ---------- */
+.visit__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.visit__col {
+  padding-top: 16px;
+  border-top: 4px solid var(--ink);
+}
+
+.visit__big {
+  margin-top: 10px;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.visit__text {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.visit__text a { border-bottom: 1px solid var(--line-2); }
+.visit__text a:hover { color: var(--ink); border-color: var(--ink); }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.status[data-state="closed"] .status__dot { background: #b26a00; }
+
+@media (min-width: 768px) {
+  .visit__grid { grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+}

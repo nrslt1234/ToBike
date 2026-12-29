@@ -1,0 +1,28 @@
+Фотографии на сайте ToBike
+==========================
+
+Изображения с Unsplash
+----------------------
+Лицензия Unsplash: https://unsplash.com/license
+Файлы: hero-1.jpg, hero-2.jpg, hero-3.jpg, service-build.jpg,
+ride.jpg, bike-city.jpg.
+
+Изображения с Wikimedia Commons
+-------------------------------
+Лицензия CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Изображения обрезаны и оптимизированы для сайта.
+
+service-repair.jpg
+  «Bike workshop - bicycle repair shop.jpg»
+  Автор: Alextredz
+  https://commons.wikimedia.org/wiki/File:Bike_workshop_-_bicycle_repair_shop.jpg
+
+service-wheels.jpg
+  «Atelier MaKadamm.jpg»
+  Автор: MaKadamm Wheels
+  https://commons.wikimedia.org/wiki/File:Atelier_MaKadamm.jpg
+
+about.jpg
+  «Atelier vélo Ballenberg.jpg»
+  Автор: Gzzz
+  https://commons.wikimedia.org/wiki/File:Atelier_v%C3%A9lo_Ballenberg.jpg

@@ -1,89 +1,76 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Новая запчасть — ToBike</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#FAFAF8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
-<link rel="stylesheet" href="/static/add_product.css">
-</head>
-<body>
+{% extends "base.html" %}
 
-<header class="top">
-  <a class="brand" href="/homepage">ToBike</a>
-  <p class="top__note">Админка · <a href="/shop">в магазин</a></p>
-</header>
+{% block title %}Новая запчасть — ToBike{% endblock %}
+{% block description %}Добавление новой запчасти в магазин ToBike.{% endblock %}
+{% block body_class %}page-admin{% endblock %}
 
-<main class="page">
-  <div class="card">
+{% block head %}
+<link rel="stylesheet" href="/static/css/add_product.css">
+{% endblock %}
 
-    <p class="kicker">Админка</p>
-    <h1 class="title">Новая <em>запчасть</em></h1>
-    <p class="lead">Заполните карточку и загрузите фото. Фото сначала уходит в хранилище, потом создаётся запись.</p>
+{% block content %}
+<section class="admin">
+  <header class="admin__head">
+    <p class="eyebrow">Админка</p>
+    <h1 class="admin__title">Новая запчасть</h1>
+    <p class="admin__lead">Заполните карточку и загрузите фото. Фото сначала уходит в хранилище, потом создаётся запись.</p>
+  </header>
 
-    <p class="note note--err" id="formError" hidden></p>
+  <form id="productForm" class="form form--admin" method="post" enctype="multipart/form-data">
+    <div class="form__grid">
 
-    <form id="productForm" class="form">
-
-      <div class="form__row">
-        <div class="field">
-          <label for="title">Название</label>
-          <input id="title" name="title" type="text" required
-                 minlength="2" maxlength="120" placeholder="Цепь Shimano HG601">
-        </div>
-
-        <div class="field">
-          <label for="price">Цена, ₽</label>
-          <input id="price" name="price" type="number" required
-                 min="0" step="1" placeholder="2400">
-        </div>
-      </div>
-
-      <div class="form__row">
-        <div class="field">
-          <label for="stock_qty">Количество на складе</label>
-          <input id="stock_qty" name="stock_qty" type="number"
-                 min="0" step="1" value="0">
-        </div>
-
-        <div class="field">
-          <label for="category_id">Категория</label>
-          <select id="category_id" name="category_id" required>
-            {% for c in categories %}
-              <option value="{{ c.id }}">{{ c.name }}</option>
-            {% endfor %}
-          </select>
-        </div>
+      <div class="field">
+        <label for="title">Название</label>
+        <input id="title" name="title" type="text" required minlength="2" maxlength="120" placeholder="Цепь Shimano HG601">
       </div>
 
       <div class="field">
+        <label for="price">Цена, ₽</label>
+        <input id="price" name="price" type="number" required min="0" step="1" placeholder="2400">
+      </div>
+
+      <div class="field">
+        <label for="stock_qty">Количество на складе</label>
+        <input id="stock_qty" name="stock_qty" type="number" min="0" step="1" value="0">
+      </div>
+
+      <div class="field">
+        <label for="category_id">Категория</label>
+        <select id="category_id" name="category_id" required>
+          {% for c in categories %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field field--full">
         <label for="description">Описание</label>
-        <textarea id="description" name="description" rows="3"
-                  placeholder="Быстрая, с замком. Подойдёт для города и грунта."></textarea>
+        <textarea id="description" name="description" rows="4" placeholder="Быстрая, с замком. Подойдёт для города и грунта."></textarea>
       </div>
 
-      <div class="field">
+      <div class="field field--full">
         <label for="photo">Фото</label>
-        <input id="photo" name="photo" type="file"
-               accept="image/jpeg,image/png,image/webp">
-        <small class="hint">JPEG, PNG или WebP, до 5 МБ. Необязательно.</small>
+        <div class="upload">
+          <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <label for="photo" class="btn btn--outline btn--small">Выбрать файл</label>
+          <span class="upload__name" id="photoName">Файл не выбран</span>
+        </div>
+        <div class="upload__preview" id="photoPreview" hidden>
+          <img id="photoPreviewImg" alt="Предпросмотр фото">
+        </div>
+        <small class="field__hint">JPEG, PNG или WebP, до 5 МБ. Необязательно.</small>
       </div>
 
-      <button class="btn" id="submitBtn" type="submit">Сохранить запчасть</button>
-    </form>
+    </div>
 
-    <p class="fine">
-      Запись создаётся только после успешной загрузки фото.
-      Если фото не выбрано — карточка сохранится без него.
-    </p>
+    <p class="form__error" id="formError" hidden></p>
+    <button class="btn" id="submitBtn" type="submit">Сохранить запчасть</button>
+  </form>
 
-  </div>
-</main>
+  <p class="admin__fine">Запись создаётся только после успешной загрузки фото. Если фото не выбрано — карточка сохранится без него.</p>
+</section>
+{% endblock %}
 
-<script src="/static/add_product.js"></script>
-</body>
-</html>
+{% block scripts %}
+<script src="/static/js/add_product.js"></script>
+{% endblock %}

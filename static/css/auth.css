@@ -1,0 +1,116 @@
+/* ==========================================================================
+   ToBike — вход, регистрация, восстановление пароля
+   Сплит-экран: фотография с цитатой и форма в языке референса.
+   ========================================================================== */
+
+.auth {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-bottom: var(--section-gap);
+}
+
+.auth__media {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.auth__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.auth__media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .5));
+}
+.auth__media-text {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 24px var(--gutter);
+  color: #fff;
+}
+.auth__media-text .eyebrow {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, .8);
+}
+.auth__quote {
+  max-width: 22ch;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.auth__panel {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 0;
+}
+.auth__panel > * { max-width: 560px; }
+
+.auth__title {
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.auth__lead {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.auth__panel .form { margin-top: 32px; }
+
+.auth__alt {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.auth__alt a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-2);
+}
+.auth__alt a:hover { border-color: var(--ink); }
+
+.auth__fine {
+  max-width: 46ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth__panel > .form__error { margin-bottom: 20px; }
+
+@media (min-width: 992px) {
+  .auth {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    padding-bottom: 0;
+  }
+  .auth__media { min-height: 640px; }
+  .auth__media-text { padding: 48px; }
+  .auth__quote { max-width: 18ch; }
+
+  .auth__panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+    padding: 80px clamp(40px, 6vw, 120px);
+  }
+}
