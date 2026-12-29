@@ -1,116 +1,113 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Магазин запчастей — ToBike</title>
-<meta name="description" content="Запчасти для велосипедов в Краснодаре: цепи, кассеты, покрышки, тормоза. Наличие и цены, самовывоз из мастерской на Рашпилевской 82.">
-<meta name="theme-color" content="#FAFAF8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
-<link rel="stylesheet" href="../static/shop_of_parts.css">
-</head>
-<body>
+{% extends "base.html" %}
 
-<header class="top">
-  <a class="brand" href="/homepage">Назад</a>
+{% block title %}Запчасти — ToBike{% endblock %}
+{% block description %}Запчасти для велосипедов в Краснодаре: цепи, кассеты, покрышки, тормоза. Наличие и цены, самовывоз из мастерской на Советской, 53.{% endblock %}
+{% block body_class %}page-shop{% endblock %}
 
-  <nav class="nav" aria-label="Разделы">
-    <a href="/homepage">Мастерская</a>
-    <a href="/shop" class="is-active" aria-current="page">Магазин</a>
-    <a href="/personalaccount">Кабинет</a>
+{% block head %}
+<link rel="stylesheet" href="/static/css/shop_of_parts.css">
+<style>
+  {% for c in categories %}
+  .catalog:not(.has-js) #cat-{{ c.id }}:checked ~ .product-grid .product-card:not([data-cat="{{ c.id }}"]) { display: none; }
+  .catalog:not(.has-js) #cat-{{ c.id }}:checked ~ .catalog__bar .chips label[for="cat-{{ c.id }}"] { color: var(--ink); border-color: var(--ink); }
+  .catalog:not(.has-js) #cat-{{ c.id }}:focus-visible ~ .catalog__bar .chips label[for="cat-{{ c.id }}"] { outline: 2px solid var(--ink); outline-offset: 4px; }
+  {% endfor %}
+  .catalog:not(.has-js) #cat-all:checked ~ .catalog__bar .chips label[for="cat-all"] { color: var(--ink); border-color: var(--ink); }
+  .catalog:not(.has-js) #cat-all:focus-visible ~ .catalog__bar .chips label[for="cat-all"] { outline: 2px solid var(--ink); outline-offset: 4px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+  <nav class="breadcrumb" aria-label="Хлебные крошки">
+    <a href="/homepage">Главная</a>
+    <span aria-hidden="true">/</span>
+    <span>Запчасти</span>
   </nav>
+  <p class="eyebrow">Магазин</p>
+  <h1 class="page-title">Запчасти</h1>
+  <p class="page-lead">Расходники и то, что ломается чаще всего. Всё, что на фото, есть в мастерской; остальное привозим под заказ за 3–7 дней.</p>
+</section>
 
-  <div class="top__right">
-    {% if client %}
-      <a class="top__user" href="/personalaccount">{{ client.name }}</a>
-      <form method="post" action="/logout" class="top__exit">
-        <button class="top__login" type="submit">Выйти</button>
-      </form>
-    {% else %}
-      <a class="top__login" href="/login">Войти</a>
-    {% endif %}
-  </div>
-</header>
-
-<main>
-
-  <section class="head">
-    <div class="wrap">
-      <p class="kicker">Магазин</p>
-      <h1 class="head__title">Запчасти<br><em>в наличии</em></h1>
-      <p class="head__lead">
-        Расходники и то, что ломается чаще всего. Всё, что на фото есть
-        в мастерской — остальное привозим под заказ за 3–7 дней.
-      </p>
-    </div>
-  </section>
-
- <section class="catalog wrap">
-
+<section class="catalog">
   <input type="radio" name="cat" id="cat-all" value="all" checked>
   {% for c in categories %}
     <input type="radio" name="cat" id="cat-{{ c.id }}" value="{{ c.id }}">
   {% endfor %}
 
-  <div class="chips">
-    <label for="cat-all" class="is-active">Все</label>
-    {% for c in categories %}
-      <label for="cat-{{ c.id }}">{{ c.name }}</label>
-    {% endfor %}
+  <div class="catalog__bar">
+    <div class="chips" role="group" aria-label="Категории">
+      <label for="cat-all">Все</label>
+      {% for c in categories %}
+        <label for="cat-{{ c.id }}">{{ c.name }}</label>
+      {% endfor %}
+    </div>
+
+    <form class="catalog__search" action="/shop" method="get" role="search">
+      <label class="sr-only" for="shopSearch">Поиск по названию</label>
+      <input id="shopSearch" name="q" type="search" placeholder="Поиск по названию"
+             value="{{ request.query_params.get('q', '') if request is defined else '' }}" autocomplete="off">
+      <button type="submit" aria-label="Найти">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+      </button>
+    </form>
   </div>
 
-  <div class="grid">
+  <div class="product-grid" data-product-grid>
     {% for part in parts %}
-      <article class="card" data-cat="{{ part.category_id }}">
-        <div class="card__media">
+      <article class="product-card"
+               data-cat="{{ part.category_id }}"
+               data-title="{{ part.title|lower }}"
+               data-description="{{ part.description|lower }}"
+               data-category="{{ part.category_name|lower }}">
+        <div class="product-card__media">
           {% if part.photo_url %}
             <img src="{{ part.photo_url }}" alt="{{ part.title }}" loading="lazy">
+          {% else %}
+            <div class="product-card__placeholder" aria-hidden="true">
+              <span>{{ part.category_name }}</span>
+            </div>
           {% endif %}
-          <span class="card__tag">
-            {{ "В наличии" if part.in_stock else "Под заказ" }}
-          </span>
         </div>
 
-        <p class="card__cat">{{ part.category_name }}</p>
-        <h2 class="card__title">{{ part.title }}</h2>
+        <div class="product-card__body">
+          <p class="product-card__cat">{{ part.category_name }} · {{ "В наличии" if part.in_stock else "Под заказ" }}</p>
+          <h2 class="product-card__title">{{ part.title }}</h2>
 
-        {% if part.description %}
-          <p class="card__desc">{{ part.description }}</p>
-        {% endif %}
+          {% if part.description %}
+            <p class="product-card__desc">{{ part.description }}</p>
+          {% endif %}
 
-        <div class="card__foot">
-          <b>{{ part.price | money }}</b>
-          <a href="https://wa.me/79963008884">Уточнить</a>
+          <div class="product-card__foot">
+            <span class="product-card__price">{{ part.price | money }}</span>
+            <a class="product-card__link" href="https://wa.me/79963008884" target="_blank" rel="noopener">Уточнить</a>
+          </div>
         </div>
       </article>
     {% else %}
-      <p class="grid__empty">Пока ничего нет — загляните позже.</p>
+      <p class="product-grid__empty">Пока ничего нет — загляните позже.</p>
     {% endfor %}
   </div>
 
+  <p class="catalog__empty" data-empty hidden>Ничего не найдено. Попробуйте изменить запрос или категорию.</p>
 </section>
 
-  <section class="note">
-    <div class="wrap note__in">
-      <p class="note__text">
-        Нужной позиции нет? Напишите — подберём аналог или привезём
-        под заказ. Установим на месте, если байк уже в мастерской.
-      </p>
-      <a class="btn" href="https://wa.me/79963008884">Написать в WhatsApp</a>
+<section class="shop-cta">
+  <div class="shop-cta__media">
+    <img src="/static/img/ride.jpg" alt="Два велосипедиста на шоссе" loading="lazy">
+    <div class="shop-cta__overlay"></div>
+    <div class="shop-cta__content">
+      <p class="eyebrow">Под заказ</p>
+      <h2 class="shop-cta__title">Нужной позиции нет?</h2>
+      <p class="shop-cta__text">Напишите — подберём аналог или привезём под заказ. Установим на месте, если байк уже в мастерской.</p>
+      <a class="btn btn--light" href="https://wa.me/79963008884" target="_blank" rel="noopener">Написать в WhatsApp</a>
     </div>
-  </section>
-
-</main>
-
-<footer class="ft">
-  <div class="wrap ft__in">
-    <span class="ft__brand">ToBike</span>
-    <span>Краснодар, Рашпилевская 82 · код 38</span>
-    <span>пн, вт, пт–вс 10:00–19:00</span>
   </div>
-</footer>
-<script src="/static/shop_of_parts.js"></script>
-</body>
-</html>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/shop_of_parts.js"></script>
+{% endblock %}

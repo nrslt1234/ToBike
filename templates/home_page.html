@@ -1,306 +1,188 @@
-<!DOCTYPE html>
-<html lang="ru" class="no-js">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToBike — веломастерская в Краснодаре</title>
-<meta name="description" content="Веломастерская и магазин запчастей в центре Краснодара. Ремонт, ручная спицовка колёс, сборка под заказ. Рашпилевская 82.">
-<meta name="theme-color" content="#FAFAF8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap">
-<link rel="stylesheet" href="../static/home_page.css">
-</head>
-<body>
+{% extends "base.html" %}
 
-<!-- ================= ШАПКА ================= -->
-<header class="top" id="top">
-  <div class="top__in">
-    <nav class="top__nav" aria-label="Разделы">
-      <a href="#chapters">Мастерская</a>
-      <a href="/shop">Магазин</a>
-    </nav>
+{% block title %}ToBike — веломастерская в Краснодаре{% endblock %}
+{% block description %}Веломастерская и магазин запчастей в центре Краснодара. Ремонт, ручная спицовка колёс, сборка под заказ. Советская, 53.{% endblock %}
+{% block body_class %}page-home{% endblock %}
 
-    <a class="brand" href="/">ToBike</a>
+{% block head %}
+<link rel="stylesheet" href="/static/css/home_page.css">
+{% endblock %}
 
-    <div class="top__act">
-      {% if client %}
-        <a class="act-link" href="/personalaccount" aria-label="Личный кабинет">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
-            <path d="M4.8 20c0-3.6 3.2-6.4 7.2-6.4s7.2 2.8 7.2 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-          <span>{{ client.name }}</span>
-        </a>
-        <form method="post" action="/logout" class="top__exit">
-          <button class="act-link" type="submit" aria-label="Выйти">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M15 4.5h3.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-              <path d="M10 8l-4 4 4 4M6 12h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Выйти</span>
-          </button>
-        </form>
-      {% else %}
-        <a class="act-link" href="/login" aria-label="Войти">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
-            <path d="M4.8 20c0-3.6 3.2-6.4 7.2-6.4s7.2 2.8 7.2 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-          <span>Войти</span>
-        </a>
-        <a class="act-link" href="/registration" aria-label="Зарегистрироваться">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="10.4" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.3"/>
-            <path d="M3.2 20c0-3.6 3.2-6.4 7.2-6.4 1.2 0 2.4.3 3.4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M18.4 13v6M15.4 16h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-          <span>Зарегистрироваться</span>
-        </a>
-      {% endif %}
+{% block content %}
+
+<section class="hero" aria-roledescription="карусель" aria-label="Мастерская ToBike">
+  <div class="hero__slider" data-slider>
+    <div class="hero__track" data-slider-track>
+
+      <article class="hero__slide">
+        <img class="hero__img" src="/static/img/hero-1.jpg" alt="Городской велосипед у стены мастерской" fetchpriority="high">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <p class="hero__eyebrow">Веломастерская · Краснодар</p>
+          <h1 class="hero__title">Мастерская,<br>в которую возвращаются</h1>
+          <p class="hero__text">Ремонт, ручная спицовка колёс и сборка под заказ. Сначала смотрим, потом называем цену — и не меняем её задним числом.</p>
+          <a class="btn btn--light" href="#visit">Записаться</a>
+        </div>
+      </article>
+
+      <article class="hero__slide">
+        <img class="hero__img" src="/static/img/hero-2.jpg" alt="Шоссейный велосипед в мастерской" loading="lazy">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <p class="hero__eyebrow">Колёса и спицовка</p>
+          <h2 class="hero__title">Колёса,<br>собранные вручную</h2>
+          <p class="hero__text">Длина спиц по зонтам, натяжение по тензометру, протяжка через 150 км после сборки.</p>
+          <a class="btn btn--light" href="#services">Услуги</a>
+        </div>
+      </article>
+
+      <article class="hero__slide">
+        <img class="hero__img" src="/static/img/hero-3.jpg" alt="Городской велосипед с оранжевыми колёсами" loading="lazy">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <p class="hero__eyebrow">Магазин</p>
+          <h2 class="hero__title">Запчасти<br>в наличии</h2>
+          <p class="hero__text">Расходники и то, что ломается чаще всего. Остальное привозим под заказ за 3–7 дней.</p>
+          <a class="btn btn--light" href="/shop">В магазин</a>
+        </div>
+      </article>
+
     </div>
+
+    <button class="hero__arrow hero__arrow--prev" type="button" data-slider-prev aria-label="Предыдущий слайд">
+      <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+    </button>
+    <button class="hero__arrow hero__arrow--next" type="button" data-slider-next aria-label="Следующий слайд">
+      <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+    </button>
+
+    <div class="hero__dots" data-slider-dots aria-label="Слайды"></div>
   </div>
-</header>
+</section>
 
-<main>
+<section class="section services" id="services">
+  <h2 class="section-title">Чем помочь</h2>
+  <div class="services__grid">
 
-  <!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker reveal">Краснодар · Советская 53</p>
+    <a class="service-card reveal" href="#visit">
+      <div class="service-card__media">
+        <img src="/static/img/service-repair.jpg" alt="Велосипеды в мастерской" loading="lazy">
+        <span class="service-card__title">Ремонт и ТО</span>
+      </div>
+      <p class="service-card__text">Диагностика, регулировки, расходники. От экспресс-ТО до полной разборки узлов.</p>
+    </a>
 
-      <h1 class="hero__title reveal" style="--d:.06s">
-        Мастерская,<br>
-        в которую<br>
-        <em>возвращаются</em>
-      </h1>
+    <a class="service-card reveal" href="#visit">
+      <div class="service-card__media">
+        <img src="/static/img/service-wheels.jpg" alt="Мастер собирает колесо" loading="lazy">
+        <span class="service-card__title">Колёса и спицовка</span>
+      </div>
+      <p class="service-card__text">Собираем вручную: длина спиц по зонтам, натяжение по тензометру, протяжка через 150 км.</p>
+    </a>
 
-      <div class="hero__bottom reveal" style="--d:.14s">
-        <p class="lead">
-          Ремонт, ручная спицовка колёс и запчасти.
-          Сначала смотрим, потом называем цену — и не меняем её задним числом.
-        </p>
+    <a class="service-card reveal" href="#visit">
+      <div class="service-card__media">
+        <img src="/static/img/service-build.jpg" alt="Собранный велосипед" loading="lazy">
+        <span class="service-card__title">Сборка под заказ</span>
+      </div>
+      <p class="service-card__text">От рамы до последнего болта — под ваш рост, вес и маршрут.</p>
+    </a>
 
-        <div class="hero__links">
-          <a class="link" href="#visit">Записаться</a>
-          <a class="link link--quiet" href="#chapters">Услуги и цены</a>
+  </div>
+</section>
+
+<section class="section featured" id="parts" data-featured-section>
+  <div class="section-head">
+    <h2 class="section-title">Запчасти в наличии</h2>
+    <a class="section-link" href="/shop">Весь магазин <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+  </div>
+
+  <div class="product-grid" data-featured>
+    {% for _ in range(4) %}
+      <div class="product-card product-card--skeleton" aria-hidden="true">
+        <div class="product-card__media skeleton"></div>
+        <div class="product-card__body">
+          <div class="skeleton skeleton--line skeleton--short"></div>
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line skeleton--tiny"></div>
         </div>
       </div>
+    {% endfor %}
+  </div>
+
+  <noscript>
+    <p class="featured__fallback">Каталог запчастей — в <a href="/shop">магазине</a>.</p>
+  </noscript>
+</section>
+
+<section class="section about" id="about">
+  <div class="about__grid">
+    <figure class="about__media reveal">
+      <img src="/static/img/about.jpg" alt="Мастерская ToBike: велосипед и инструменты" loading="lazy">
+    </figure>
+    <div class="about__body reveal">
+      <h2 class="about__title">Небольшая мастерская, где велосипед чинят руками, а не «по регламенту»</h2>
+      <p>Если деталь ещё походит — так и скажем. Если можно обойтись регулировкой — не предложим менять узел.</p>
+      <p>Работаем по записи: вы приезжаете в согласованное время, а не стоите в очереди. Сначала смотрим велосипед, потом называем цену.</p>
+      <a class="btn btn--outline" href="#visit">Записаться</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================= БОЛЬШОЕ ФОТО ================= -->
-  <figure class="plate plate--wide">
-    <div class="plate__img" data-src="/static/img/hero.jpg" role="img" aria-label="Мастерская ToBike"></div>
-    <figcaption class="wrap plate__cap">
-      <span class="kicker">Мастерская</span>
-      <span class="plate__note">вход во дворе · калитка справа · код 38</span>
-    </figcaption>
-  </figure>
-
-  <!-- ================= РАЗДЕЛЫ ================= -->
-  <section class="chapters" id="chapters">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="kicker">Чем помочь</p>
-        <p class="sec-note">Четыре вещи, за которыми к нам приезжают через весь город.</p>
-      </header>
-
-      <ul class="list">
-        <li>
-          <a class="row" href="#visit">
-            <span class="row__n">01</span>
-            <span class="row__t">Ремонт и ТО</span>
-            <span class="row__d">Диагностика, регулировки, расходники. От экспресс-ТО до полной разборки узлов.</span>
-            <span class="row__a" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="#visit">
-            <span class="row__n">02</span>
-            <span class="row__t">Колёса и спицовка</span>
-            <span class="row__d">Собираем вручную: длина спиц по зонтам, натяжение по тензометру, протяжка через 150 км.</span>
-            <span class="row__a" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="#visit">
-            <span class="row__n">03</span>
-            <span class="row__t">Сборка под заказ</span>
-            <span class="row__d">От рамы до последнего болта — под ваш рост, вес и маршрут.</span>
-            <span class="row__a" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="#visit">
-            <span class="row__n">04</span>
-            <span class="row__t">Запчасти</span>
-            <span class="row__d">Расходники в наличии, остальное привозим за 3–7 дней.</span>
-            <span class="row__a" aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ul>
+<section class="section steps" id="how">
+  <h2 class="section-title">Как мы работаем</h2>
+  <div class="steps__grid">
+    <div class="step reveal">
+      <span class="step__n">01</span>
+      <h3 class="step__title">Смотрим</h3>
+      <p class="step__text">Диагностика и честная оценка: что нужно сделать сейчас, а что подождёт.</p>
     </div>
-  </section>
-
-  <!-- ================= ДВА ФОТО ================= -->
-  <section class="pair">
-    <div class="wrap pair__in">
-      <figure class="plate plate--tall">
-        <div class="plate__img" data-src="/static/img/workshop.jpg" role="img" aria-label="Работа в мастерской"></div>
-        <figcaption class="plate__cap">
-          <span class="kicker">Руки</span>
-          <span class="plate__note">среда–четверг — выходной</span>
-        </figcaption>
-      </figure>
-
-      <figure class="plate plate--tall">
-        <div class="plate__img" data-src="/static/img/wheels.jpg" role="img" aria-label="Собранные колёса"></div>
-        <figcaption class="plate__cap">
-          <span class="kicker">Колёса</span>
-          <span class="plate__note">32 спицы · три креста</span>
-        </figcaption>
-      </figure>
+    <div class="step reveal">
+      <span class="step__n">02</span>
+      <h3 class="step__title">Называем цену</h3>
+      <p class="step__text">Цена фиксируется до начала работ и не меняется задним числом.</p>
     </div>
-  </section>
+    <div class="step reveal">
+      <span class="step__n">03</span>
+      <h3 class="step__title">Делаем</h3>
+      <p class="step__text">Ремонт, сборка или спицовка — с протяжкой и проверкой перед выдачей.</p>
+    </div>
+  </div>
+</section>
 
-  <!-- ================= МАНИФЕСТ ================= -->
-  <section class="statement">
-    <div class="wrap">
-      <p class="statement__text reveal">
-        Небольшая мастерская, где велосипед чинят руками, а не «по регламенту».
-        Если деталь ещё походит — так и скажем.
+<section class="section visit" id="visit">
+  <h2 class="section-title">Приходите</h2>
+  <div class="visit__grid">
+
+    <div class="visit__col reveal">
+      <p class="eyebrow">Адрес</p>
+      <p class="visit__big">Советская, 53</p>
+      <p class="visit__text">Краснодар. Вход во дворе: справа от здания калитка, код 38. Работаем по записи — так вы не стоите в очереди.</p>
+    </div>
+
+    <div class="visit__col reveal">
+      <p class="eyebrow">График</p>
+      <p class="visit__text">пн, вт, пт, сб, вс — 10:00–19:00<br>перерыв 14:00–15:00<br>ср, чт — выходной</p>
+      <p class="status" id="status" data-state="open">
+        <span class="status__dot"></span>
+        <span id="statusText">Сейчас открыто</span>
       </p>
     </div>
-  </section>
 
-  <!-- ================= КОНТАКТЫ ================= -->
-  <section class="visit" id="visit">
-    <div class="wrap visit__in">
-      <div class="visit__col">
-        <p class="kicker">Приходите</p>
-        <p class="visit__big">Советская, 53</p>
-        <p class="visit__small">
-          Краснодар. Вход во дворе: справа от здания калитка, код 38.
-          Работаем по записи — так вы не стоите в очереди.
-        </p>
-      </div>
-
-      <div class="visit__col">
-        <p class="kicker">График</p>
-        <p class="visit__small">
-          пн, вт, пт, сб, вс — 10:00–19:00<br>
-          перерыв 14:00–15:00<br>
-          ср, чт — выходной
-        </p>
-        <p class="status" id="status" data-state="open">
-          <span class="status__dot"></span>
-          <span id="statusText">Сейчас открыто</span>
-        </p>
-      </div>
-
-      <div class="visit__col">
-        <p class="kicker">Связь</p>
-        <p class="visit__small">
-          <a href="tel:+79963008884">+7 996 300-88-84</a><br>
-          <a href="https://t.me/tobike_velomasterskaya">Telegram</a><br>
-          <a href="https://wa.me/79963008884">WhatsApp</a>
-        </p>
-      </div>
+    <div class="visit__col reveal">
+      <p class="eyebrow">Связь</p>
+      <p class="visit__text">
+        <a href="tel:+79963008884">+7 996 300-88-84</a><br>
+        <a href="https://t.me/tobike_velomasterskaya">Telegram</a><br>
+        <a href="https://wa.me/79963008884">WhatsApp</a>
+      </p>
     </div>
-  </section>
 
-</main>
-
-<footer class="ft">
-  <div class="wrap ft__in">
-    <span>© <span id="year">2026</span> ToBike</span>
-    <span>Веломастерская · Краснодар</span>
   </div>
-</footer>
+</section>
 
-<script>
-(function () {
-  'use strict';
-  document.documentElement.classList.remove('no-js');
+{% endblock %}
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- плавное появление ---------- */
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-
-    document.querySelectorAll('.reveal, .plate, .row, .visit__col').forEach(function (el) {
-      io.observe(el);
-    });
-  } else {
-    document.querySelectorAll('.reveal, .plate, .row, .visit__col').forEach(function (el) {
-      el.classList.add('is-in');
-    });
-  }
-
-  /* ---------- шапка ---------- */
-  var top = document.getElementById('top');
-  window.addEventListener('scroll', function () {
-    if (top) top.classList.toggle('is-stuck', window.pageYOffset > 24);
-  }, { passive: true });
-
-  /* ---------- статус мастерской (Краснодар, UTC+3) ---------- */
-  var statusEl = document.getElementById('status');
-  var statusText = document.getElementById('statusText');
-  var CLOSED_DAYS = [3, 4];
-
-  if (statusEl && statusText) {
-    var d = new Date();
-    var now = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 3 * 3600000);
-    var day = now.getDay();
-    var h = now.getHours() + now.getMinutes() / 60;
-    var closedDay = CLOSED_DAYS.indexOf(day) !== -1;
-    var inBreak = h >= 14 && h < 15;
-    var open = !closedDay && !inBreak && h >= 10 && h < 19;
-
-    if (open) {
-      statusText.textContent = 'Сейчас открыто · до 19:00';
-    } else if (!closedDay && inBreak) {
-      statusEl.setAttribute('data-state', 'closed');
-      statusText.textContent = 'Перерыв · откроемся в 15:00';
-    } else {
-      statusEl.setAttribute('data-state', 'closed');
-      var names = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-      var label = '';
-      if (!closedDay && h < 10) {
-        label = 'сегодня в 10:00';
-      } else {
-        for (var i = 1; i <= 7; i++) {
-          var dd = (day + i) % 7;
-          if (CLOSED_DAYS.indexOf(dd) === -1) { label = names[dd] + ' в 10:00'; break; }
-        }
-      }
-      statusText.textContent = 'Сейчас закрыто · откроемся ' + label;
-    }
-  }
-
-  var year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
-
-  /* ---------- фото: подставляем, если файл существует ---------- */
-  document.querySelectorAll('.plate__img[data-src]').forEach(function (box) {
-    var src = box.getAttribute('data-src');
-    var img = new Image();
-    img.onload = function () {
-      box.style.backgroundImage = 'url("' + src + '")';
-      box.classList.add('has-photo');
-    };
-    img.src = src;
-  });
-})();
-</script>
-</body>
-</html>
+{% block scripts %}
+<script src="/static/js/home_page.js"></script>
+{% endblock %}
